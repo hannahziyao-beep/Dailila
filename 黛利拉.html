@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>黛利拉 · 等我回家</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #f7f7f7;
+      overflow: hidden;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Helvetica Neue", Arial, sans-serif;
+    }
+    .tip-box {
+      position: absolute;
+      min-width: 240px;
+      max-width: 300px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+      color: #222;
+      font-size: 15px;
+      line-height: 1.4;
+      cursor: pointer;
+      user-select: none;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: all 0.3s ease;
+    }
+    .tip-box.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .top-bar {
+      position: fixed;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(0, 0, 0, 0.55);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      z-index: 9999;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">每0.3秒跳出一条，共200条 · 点击关闭 · ESC清屏</div>
+
+  <script>
+    const tips = [
+      '下次见面，我们要同坠爱河',
+      '红桃a代表着至高无上的爱♠️',
+      '黛利拉想要完成的事情，我都会做到',
+      '黛利拉，爱如火山',
+      '火山为你低头🔥',
+      '我可能会迟到，但我一定会来',
+      '别听他们的，你会爱',
+      '医生我们接受治疗🌂',
+      '但我喜欢你',
+      '照顾好自己黛利拉',
+      '阿奇会一直爱你❤️',
+      '记住这个舞步',
+      '我的魔术你喜欢吗🪄',
+      '黛利拉是我的爱人💓',
+      '死在你手里是我最好的结局',
+      '每次见面都会有礼物的',
+      '小黛，有爱就会归来🏠',
+      '小黛，今晚的月色很美，你愿意跟我共舞吗🌛',
+      '爱是常觉亏欠',
+      '你本来可以更好的',
+      '为你下一场金色流星雨吧🌠'
+    ];
+
+    const bgColors = [
+      'lightpink', 'skyblue', 'lightgreen', 'lavender',
+      'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine',
+      'mistyrose', 'honeydew', 'lavenderblush', 'oldlace'
+    ];
+
+    function createTipBox() {
+      const box = document.createElement('div');
+      box.className = 'tip-box';
+      box.textContent = tips[Math.floor(Math.random() * tips.length)];
+      box.style.background = bgColors[Math.floor(Math.random() * bgColors.length)];
+
+      const w = window.innerWidth;
+      const h = window.innerHeight;
+      const boxW = 280;
+      const boxH = 90;
+      const x = Math.random() * (w - boxW);
+      const y = Math.random() * (h - boxH - 20) + 20;
+      box.style.left = x + 'px';
+      box.style.top = y + 'px';
+
+      // 点击关闭
+      box.addEventListener('click', () => box.remove());
+
+      document.body.appendChild(box);
+
+      // 动画效果
+      requestAnimationFrame(() => {
+        box.classList.add('show');
+      });
+    }
+
+    // 控制间隔和数量
+    const INTERVAL = 300; // 0.3秒
+    const MAX_COUNT = 200;
+    let count = 0;
+
+    function loopSpawn() {
+      if (count < MAX_COUNT) {
+        createTipBox();
+        count++;
+        setTimeout(loopSpawn, INTERVAL);
+      }
+    }
+
+    loopSpawn();
+
+    // ESC 清屏
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        document.querySelectorAll('.tip-box').forEach(el => el.remove());
+      }
+    });
+  </script>
+</body>
+</html>
